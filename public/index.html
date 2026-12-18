@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Assessor — Schnorr & Advogados Associados</title>
+<meta name="description" content="Meu Assessor: o assessor jurídico do Schnorr & Advogados Associados. Consulte as Convenções Coletivas de Trabalho da fruticultura do Vale do São Francisco com respostas explicadas em linguagem simples. Conteúdo informativo.">
+<style>
+  :root{
+    --fundo:#0d1526; --fundo2:#111c33; --cartao:#16233f; --borda:#2a3a5c;
+    --dourado:#c9a227; --dourado-claro:#e8c85a; --texto:#eef1f6; --suave:#a7b2c6;
+    --botao:#7ea4e8; --erro:#ff9c9c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);
+    font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+  header.topo{display:flex;align-items:center;gap:18px;text-align:left;padding:8px 0 4px}
+  header.topo .foto{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:0 0 auto;
+    border:3px solid var(--dourado);box-shadow:0 4px 18px rgba(0,0,0,.45);background:var(--fundo2);
+    animation:olhar 7s ease-in-out infinite}
+  @keyframes olhar{
+    0%,100%{transform:translateX(0) rotate(0deg)}
+    22%{transform:translateX(3px) rotate(.7deg)}
+    50%{transform:translateX(0) rotate(0deg)}
+    72%{transform:translateX(-3px) rotate(-.7deg)}
+  }
+  .trabalhando{display:none;margin-top:14px;text-align:center}
+  .trabalhando img{width:100%;max-height:300px;object-fit:cover;object-position:center 22%;
+    border-radius:12px;border:1px solid var(--dourado);animation:mesa 9s ease-in-out infinite alternate}
+  @keyframes mesa{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .trabalhando .status{color:var(--suave);font-family:Arial,sans-serif;margin-top:10px;font-size:.98rem}
+  .trabalhando .pontos i{display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--dourado);margin:0 2px;animation:sobe 1.2s ease-in-out infinite}
+  .trabalhando .pontos i:nth-child(2){animation-delay:.18s}
+  .trabalhando .pontos i:nth-child(3){animation-delay:.36s}
+  @keyframes sobe{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+  @media (max-width:520px){header.topo .foto{width:80px;height:80px}}
+  h1{font-size:1.55rem;margin:0 0 4px;font-weight:700}
+  h1 .marca{color:var(--dourado)}
+  .versao{display:inline-block;background:var(--dourado);color:#141414;font-family:Arial,sans-serif;
+    font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:8px}
+  .subtitulo{color:var(--suave);font-size:.95rem;margin:2px 0 18px;line-height:1.45}
+  .cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px;margin:14px 0}
+  label.rotulo{display:block;font-family:Arial,sans-serif;font-size:.8rem;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--suave);margin:0 0 8px}
+  textarea{width:100%;background:var(--fundo2);border:1px solid var(--borda);border-radius:10px;
+    color:var(--texto);font-family:Georgia,serif;font-size:1.05rem;padding:12px;min-height:64px;resize:vertical}
+  textarea:focus{outline:2px solid var(--dourado);border-color:transparent}
+  .cct{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--borda);border-radius:12px;
+    padding:12px;margin:8px 0;cursor:pointer;background:var(--fundo2)}
+  .cct input{margin-top:4px;transform:scale(1.25);accent-color:var(--dourado)}
+  .cct .titulo{font-size:1rem;font-weight:700}
+  .cct .detalhe{color:var(--suave);font-size:.85rem;font-family:Arial,sans-serif;margin-top:2px}
+  .cct.marcada{border-color:var(--dourado)}
+  button.principal{width:100%;background:var(--botao);color:#0d1526;border:0;border-radius:10px;
+    font-family:Arial,sans-serif;font-size:1.05rem;font-weight:700;padding:14px;cursor:pointer;margin-top:8px}
+  button.principal:disabled{opacity:.55;cursor:wait}
+  .sugestoes{display:flex;gap:12px;align-items:center;border:1px solid var(--dourado);border-radius:14px;
+    padding:14px 16px;margin:16px 0;color:var(--texto);text-decoration:none;background:var(--fundo2)}
+  .sugestoes .icone{font-size:1.4rem;color:var(--dourado)}
+  .sugestoes b{font-size:1rem}
+  .sugestoes span{display:block;color:var(--suave);font-size:.85rem;font-family:Arial,sans-serif}
+  #resposta{display:none}
+  #resposta .corpo{line-height:1.65;font-size:1.02rem}
+  #resposta .corpo p{margin:0 0 12px}
+  #resposta .corpo strong{color:var(--dourado-claro)}
+  .fontes{color:var(--suave);font-size:.85rem;font-family:Arial,sans-serif;border-top:1px solid var(--borda);
+    padding-top:10px;margin-top:6px;line-height:1.5}
+  .erro{color:var(--erro);font-family:Arial,sans-serif;font-size:.95rem;display:none;margin-top:10px}
+  .carregando{display:none;color:var(--suave);font-family:Arial,sans-serif;margin-top:12px}
+  footer{color:var(--suave);font-size:.82rem;font-family:Arial,sans-serif;line-height:1.55;
+    border-top:1px solid var(--borda);margin-top:26px;padding-top:14px}
+  footer b{color:var(--texto)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topo">
+    <img class="foto" src="/caricatura-fabio.webp" alt="Caricatura do Dr. Fábio Schnorr" width="104" height="104">
+    <div>
+    <h1>Meu <span class="marca">Assessor</span><span class="versao">Schnorr &amp; Advogados Associados</span></h1>
+    <p class="subtitulo">Você está falando com o Meu Assessor, o assessor jurídico do Schnorr &amp; Advogados Associados.
+      Conte a sua situação em linguagem simples: ele explica a regra geral do tema, diz o que a Convenção
+      Coletiva da fruticultura do Vale do São Francisco estabelece e orienta o seu próximo passo.</p>
+    </div>
+  </header>
+
+  <a class="sugestoes" href="mailto:fabio@advschnorr.com.br?cc=juridico@advschnorr.com.br&amp;subject=Sugest%C3%A3o%20ou%20reclama%C3%A7%C3%A3o%20%E2%80%94%20Meu%20Assessor">
+    <span class="icone">✉</span>
+    <span><b>Sugestões e reclamações</b><span>Analisadas todos os dias pela equipe do escritório</span></span>
+  </a>
+
+  <div class="cartao">
+    <label class="rotulo" for="pergunta">Conte a sua situação ou faça a sua pergunta</label>
+    <textarea id="pergunta" placeholder="Ex.: tenho uma gestante, posso demitir?" maxlength="500"></textarea>
+
+    <label class="rotulo" style="margin-top:16px">Consultar em qual convenção?</label>
+    <div id="lista-ccts">Carregando as convenções…</div>
+
+    <button class="principal" id="botao-perguntar">Perguntar ao assessor</button>
+    <div class="trabalhando" id="trabalhando">
+      <img src="/caricatura-mesa.webp" alt="O assessor pesquisando na mesa de trabalho">
+      <div class="status"><span id="status-texto">Buscando nas convenções…</span>
+        <span class="pontos"><i></i><i></i><i></i></span>
+        <div style="font-size:.82rem;margin-top:4px">Pode levar até 1 minuto.</div>
+      </div>
+    </div>
+    <div class="erro" id="erro"></div>
+  </div>
+
+  <div class="cartao" id="resposta">
+    <label class="rotulo">Orientação do assessor</label>
+    <div class="corpo" id="resposta-corpo"></div>
+    <div class="fontes" id="resposta-fontes"></div>
+  </div>
+
+  <footer>
+    <b>Aviso importante:</b> o Meu Assessor é um conteúdo informativo, de caráter geral, mantido pelo
+    Schnorr &amp; Advogados Associados. Ele não é consulta jurídica e não substitui a orientação de um
+    advogado sobre o seu caso concreto. Se a sua situação já envolve demissão, desconto, punição, prazo
+    correndo ou conflito, procure o escritório para uma avaliação. Nenhum dado pessoal é coletado nesta página.
+    Há um limite diário de consultas por visitante para manter o serviço no ar.
+  </footer>
+
+</div>
+<script>
+  var cctsCarregadas = [];
+
+  function escapar(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  // Renderização mínima e segura: **negrito**, parágrafos e quebras de linha.
+  function renderizar(texto){
+    var seguro = escapar(texto).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    return seguro.split(/\n\s*\n/).map(function(bloco){
+      return '<p>' + bloco.replace(/\n/g,'<br>') + '</p>';
+    }).join('');
+  }
+
+  function carregarCcts(){
+    fetch('/api/ccts').then(function(r){ return r.json(); }).then(function(dados){
+      cctsCarregadas = dados.ccts;
+      var html = '';
+      dados.ccts.forEach(function(c, i){
+        html += '<label class="cct' + (i === 0 ? ' marcada' : '') + '">'
+          + '<input type="checkbox" value="' + c.id + '"' + (i === 0 ? ' checked' : '') + '>'
+          + '<span><span class="titulo">' + escapar(c.titulo) + '</span>'
+          + '<span class="detalhe" style="display:block">' + escapar(c.registro)
+          + ' · texto integral arquivado · vigência ' + escapar(c.vigencia) + '</span></span></label>';
+      });
+      document.getElementById('lista-ccts').innerHTML = html;
+      document.querySelectorAll('.cct input').forEach(function(inp){
+        inp.addEventListener('change', function(){
+          inp.closest('.cct').classList.toggle('marcada', inp.checked);
+        });
+      });
+    }).catch(function(){
+      document.getElementById('lista-ccts').textContent = 'Não foi possível carregar as convenções. Recarregue a página.';
+    });
+  }
+
+  var cicloStatus = null;
+  function iniciarTrabalho(){
+    var caixa = document.getElementById('trabalhando');
+    var texto = document.getElementById('status-texto');
+    var frases = ['Buscando nas convenções…', 'Analisando a sua situação…', 'Preparando a resposta…'];
+    var i = 0;
+    texto.textContent = frases[0];
+    caixa.style.display = 'block';
+    cicloStatus = setInterval(function(){
+      i = (i + 1) % frases.length;
+      texto.textContent = frases[i];
+    }, 6000);
+  }
+  function pararTrabalho(){
+    document.getElementById('trabalhando').style.display = 'none';
+    if (cicloStatus){ clearInterval(cicloStatus); cicloStatus = null; }
+  }
+
+  function perguntar(){
+    var pergunta = document.getElementById('pergunta').value.trim();
+    var erro = document.getElementById('erro');
+    var botao = document.getElementById('botao-perguntar');
+    var caixa = document.getElementById('resposta');
+    erro.style.display = 'none'; caixa.style.display = 'none';
+
+    var marcadas = Array.prototype.map.call(
+      document.querySelectorAll('.cct input:checked'), function(i){ return i.value; });
+
+    if (pergunta.length < 3){ erro.textContent = 'Escreva a sua pergunta.'; erro.style.display = 'block'; return; }
+    if (!marcadas.length){ erro.textContent = 'Marque ao menos uma convenção para consultar.'; erro.style.display = 'block'; return; }
+
+    botao.disabled = true; iniciarTrabalho();
+    fetch('/api/perguntar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({pergunta: pergunta, ccts: marcadas})
+    }).then(function(r){
+      return r.json().then(function(d){ return {status: r.status, dados: d}; });
+    }).then(function(res){
+      if (res.status !== 200){
+        erro.textContent = (res.dados && res.dados.erro) || 'Algo não funcionou. Tente novamente.';
+        erro.style.display = 'block';
+        return;
+      }
+      document.getElementById('resposta-corpo').innerHTML = renderizar(res.dados.resposta);
+      var fontes = (res.dados.fontes || []).map(function(f){
+        return 'Consultado: ' + escapar(f.cct) + ' (' + escapar(f.registro) + ')'
+          + (f.clausulas.length ? ' — cláusulas localizadas: ' + f.clausulas.map(escapar).join('; ') : ' — nenhuma cláusula localizada sobre o tema');
+      }).join('<br>');
+      document.getElementById('resposta-fontes').innerHTML = fontes;
+      caixa.style.display = 'block';
+      caixa.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }).catch(function(){
+      erro.textContent = 'Não foi possível completar a consulta. Tente novamente em alguns minutos.';
+      erro.style.display = 'block';
+    }).finally(function(){
+      botao.disabled = false; pararTrabalho();
+    });
+  }
+
+  document.getElementById('botao-perguntar').addEventListener('click', perguntar);
+  carregarCcts();
+</script>
+</body>
+</html>
